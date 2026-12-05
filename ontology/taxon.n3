@@ -1,0 +1,54 @@
+@prefix ecopunk: <https://ecopunk.org/ontology/biosphere#> .
+@prefix dwc: <http://rs.tdwg.org/dwc/terms/> .
+@prefix po: <http://purl.obolibrary.org/obo/PO_> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://ecopunk.org/entity/taxa/camelina-sativa>
+    a ecopunk:TaxonEmbodiment , dwc:Taxon ;
+    dwc:scientificName "Camelina sativa (L.) Crantz" ;
+    dwc:vernacularName "Gold-of-Pleasure (Camelina)" ;
+    dwc:family "Brassicaceae" ;
+    dwc:order "Brassicales" ;
+    dwc:taxonConceptID <https://id.biodiversity.org.au/node/apni/2887502> ;
+    ecopunk:gbifUsageKey "9073641"^^xsd:integer ;
+    ecopunk:alaOccurrenceCount "40"^^xsd:integer ;
+    ecopunk:domesticationStatus "selective_breeding_crop" ;
+    ecopunk:photosyntheticPathway "C3" ;
+    ecopunk:fireResponse "annual_therophyte" ;
+    ecopunk:maxHeightM "0.68"^^xsd:double ;
+    ecopunk:rootDepthM "0.45"^^xsd:double ;
+    ecopunk:leafMassPerAreaGm2 "49.0"^^xsd:double ;
+    ecopunk:leafDryMatterContentMgG "205.0"^^xsd:double ;
+    ecopunk:leafNitrogenMgG "32.0"^^xsd:double ;
+    ecopunk:seedDryMassMg "1.15"^^xsd:double ;
+    prov:wasDerivedFrom <https://doi.org/10.1038/s41597-021-01006-6> , <https://id.biodiversity.org.au/node/apni/2887502> .
+
+<https://ecopunk.org/entity/taxa/gallus-gallus-domesticus> ecopunk:canGrazeTaxon <https://ecopunk.org/entity/taxa/camelina-sativa> .
+
+# Responsive Cross-Entity Environmental Rules (SLG-VM N3Logic)
+{
+    ?actor ecopunk:overlapsCanopyVolume ?inst .
+    ?inst ecopunk:taxon <https://ecopunk.org/entity/taxa/camelina-sativa> .
+} => {
+    ?inst ecopunk:activatesMorph <https://ecopunk.org/entity/taxa/camelina-sativa#morph_walkthrough_parting> ;
+          ecopunk:emitsTopic <https://ecopunk.org/topic/foliage_parted> .
+} .
+
+{
+    ?grazer ecopunk:canGrazeTaxon <https://ecopunk.org/entity/taxa/camelina-sativa> ;
+            ecopunk:bitesInstance ?inst .
+    ?inst ecopunk:taxon <https://ecopunk.org/entity/taxa/camelina-sativa> .
+} => {
+    ?inst ecopunk:activatesMorph <https://ecopunk.org/entity/taxa/camelina-sativa#morph_grazed_defoliation> ;
+          ecopunk:schedulesThermalTimeRegrowth true .
+} .
+
+{
+    ?inst ecopunk:taxon <https://ecopunk.org/entity/taxa/camelina-sativa> ;
+          ecopunk:plantedOnSlopedTerrain ?cell .
+} => {
+    ?inst ecopunk:enforcesSubterraneanRootBoundaryIK <https://ecopunk.org/entity/taxa/camelina-sativa#joint_root_tip> .
+} .
